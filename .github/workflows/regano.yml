@@ -1,0 +1,21 @@
+name: Regaños Winter Arc
+on:
+  schedule:
+    - cron: '5 13 * * *'   # 8:05 a.m. Bogotá
+    - cron: '5 19 * * *'   # 2:05 p.m. Bogotá
+    - cron: '5 1 * * *'    # 8:05 p.m. Bogotá
+  workflow_dispatch:
+jobs:
+  regano:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install web-push@3.6.7 --no-save
+      - run: node push/send.js
+        env:
+          VAPID_PUBLIC: ${{ secrets.VAPID_PUBLIC }}
+          VAPID_PRIVATE: ${{ secrets.VAPID_PRIVATE }}
+          PUSH_SUBSCRIPTION: ${{ secrets.PUSH_SUBSCRIPTION }}
